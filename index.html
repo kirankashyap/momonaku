@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>momonaku — Tokyo Lines</title>
+<meta name="description" content="How much of Tokyo's train system do you actually remember? A 10-question travel-memory game. Unofficial and fan-made.">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:title" content="momonaku — Tokyo Lines">
+<meta property="og:description" content="You spent your trip staring at these colors. Let's find out how much you remember.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FF9500'/%3E%3Ccircle cx='9' cy='16' r='3.4' fill='%23fff'/%3E%3Ccircle cx='23' cy='16' r='3.4' fill='%23fff'/%3E%3Crect x='9' y='14.2' width='14' height='3.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to game</a>
+
+<div class="app">
+
+  <!-- ============ persistent top bar ============ -->
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <span class="brand-chip" aria-hidden="true">MO</span>
+      <span class="brand-name">momonaku</span>
+    </div>
+    <div class="topbar-right">
+      <span class="qcount" id="qcount" hidden></span>
+      <button type="button" class="icon-btn" id="soundToggle"
+              aria-pressed="false" aria-label="Sound off. Turn sound on.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor" stroke="none"/>
+          <g class="sound-waves">
+            <path d="M15.6 9.2a4 4 0 0 1 0 5.6"/>
+            <path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/>
+          </g>
+          <path class="sound-slash" d="M16 9.5l5 5m0-5l-5 5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="progress" id="progress" hidden aria-hidden="true"></div>
+
+  <main id="main">
+
+    <!-- ============ landing ============ -->
+    <section class="screen" id="screen-landing" aria-labelledby="landing-title">
+
+      <div class="rail-art" aria-hidden="true" id="railArt"></div>
+
+      <div class="challenge-banner" id="challengeBanner" hidden>
+        <span class="challenge-kicker">Incoming challenge</span>
+        <strong class="challenge-headline" id="challengeHeadline"></strong>
+        <span class="challenge-sub" id="challengeSub"></span>
+      </div>
+
+      <h1 id="landing-title">How much of Tokyo's train system do you actually remember?</h1>
+      <p class="lede">You spent your trip staring at these colors. Let's find out.</p>
+
+      <div class="panel stay-panel">
+        <h2 class="panel-title" id="stay-label">Where did you stay?</h2>
+        <p class="panel-note">Optional — one tap, or skip it.</p>
+        <div class="stay-grid" id="stayGrid" role="group" aria-labelledby="stay-label"></div>
+      </div>
+
+      <button type="button" class="cta" id="startBtn">Start the test</button>
+      <p class="fineprint">10 questions · about 60 seconds</p>
+    </section>
+
+    <!-- ============ game ============ -->
+    <section class="screen" id="screen-game" hidden aria-labelledby="qprompt">
+      <div class="q-panel panel">
+        <div class="q-meta">
+          <span class="q-index" id="qIndex"></span>
+          <span class="q-type" id="qType"></span>
+        </div>
+        <h2 class="q-prompt" id="qprompt"></h2>
+        <div class="stimulus" id="stimulus" hidden></div>
+      </div>
+
+      <div class="options" id="options" role="group" aria-labelledby="qprompt"></div>
+
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+      <button type="button" class="cta cta-next" id="nextBtn" hidden>Next</button>
+    </section>
+
+    <!-- ============ result ============ -->
+    <section class="screen" id="screen-result" hidden aria-labelledby="resultRank">
+      <div class="result-card" id="resultCard">
+        <p class="result-kicker">momonaku · Tokyo Lines</p>
+        <p class="result-score"><span id="resultScore">0</span><span class="result-outof">/10</span></p>
+        <h2 class="result-rank" id="resultRank"></h2>
+        <p class="result-flavor" id="resultFlavor"></p>
+
+        <div class="minimap" id="minimap" role="img" aria-label="Your run, drawn as a schematic rail diagram."></div>
+
+        <dl class="result-stats" id="resultStats"></dl>
+      </div>
+
+      <div class="versus" id="versus" hidden>
+        <p class="versus-line" id="versusLine"></p>
+        <p class="versus-sub" id="versusSub"></p>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="cta" id="challengeBtn">Challenge your Tokyo crew</button>
+        <button type="button" class="cta cta-ghost" id="replayBtn">Play again</button>
+      </div>
+
+      <div class="share-panel panel" id="sharePanel" hidden>
+        <h2 class="panel-title">Send this to them</h2>
+        <pre class="share-text" id="shareText"></pre>
+        <label class="share-url-label" for="shareUrl">Challenge link</label>
+        <input class="share-url" id="shareUrl" type="text" readonly spellcheck="false">
+        <button type="button" class="cta cta-ghost" id="copyBtn">Copy link</button>
+        <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <details class="review panel">
+        <summary>What you missed</summary>
+        <ul class="review-list" id="reviewList"></ul>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Unofficial fan-made travel memory game. Not affiliated with JR East, Tokyo Metro, Toei Transportation, or other railway operators.</p>
+    <p class="footer-sub">Line names and route colors are referenced for identification only. All artwork, sound and layout are original.</p>
+  </footer>
+
+</div>
+
+<script src="lines.js"></script>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
